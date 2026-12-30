@@ -1,0 +1,4 @@
+<costumes anm2root="gfx/characters/">
+    <costume id="0" anm2path="character_luckys_hair.anm2"       type="none" priority="100" hasSkinAlt="true" />
+    <costume id="1" anm2path="character_luckys_bloodBody.anm2"  type="none" priority="100" hasSkinAlt="false" />
+</costumes>

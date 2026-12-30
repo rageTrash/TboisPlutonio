@@ -1,10 +1,13 @@
 <items gfxroot="gfx/items/cat-astrophe/" version="1" deathanm2="gfx/death items.anm2">
 
     <active id="0" name="Repressor"
-        description="canyoucanyoucanyoucanyoucanyou"
+        description="canyoucanyoucanyoustopitcanyoucanyou"
         quality="1"
         craftquality="1"
-        tags="offensive nocantrip"
+        chargetype="special"
+        maxcharges="0"
+        cooldown="60"
+        tags="nocantrip"
         gfx="repressor.png" />
 
     <passive id="0" name="Machinist Hat"
@@ -21,8 +24,11 @@
         tags="offensive nocantrip"
         gfx="machinist_hat.png" />
 
-    <null id="1" name="Luckys Revive"
+    <null id="2" name="Luckys Revive"
         cache="damage"
         customtags="revive hiddenrevive"
+        persistent="true" />
+
+    <null id="3" name="Repessor Bleedout"
         persistent="true" />
 </items>

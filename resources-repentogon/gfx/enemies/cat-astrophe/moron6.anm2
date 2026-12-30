@@ -1,5 +1,5 @@
 <AnimatedActor>
-	<Info CreatedBy="RageTrash" CreatedOn="26/09/2026 12:34:46 a.m." Version="3" Fps="30"/>
+	<Info CreatedBy="RageTrash" CreatedOn="04/10/2026 03:53:31 p.m." Version="4" Fps="30"/>
 	<Content>
 		<Spritesheets>
 			<Spritesheet Path="spectralfaces.png" Id="0"/>
@@ -30,7 +30,7 @@
 		</Animation>
 		<Animation Name="Scream" FrameNum="21" Loop="false">
 			<RootAnimation>
-				<Frame XPosition="0" YPosition="0" XScale="100" YScale="100" Delay="1" Visible="true" RedTint="255" GreenTint="255" BlueTint="255" AlphaTint="255" RedOffset="0" GreenOffset="0" BlueOffset="0" Rotation="0" Interpolated="false"/>
+				<Frame XPosition="0" YPosition="0" XScale="100" YScale="100" Delay="21" Visible="true" RedTint="255" GreenTint="255" BlueTint="255" AlphaTint="255" RedOffset="0" GreenOffset="0" BlueOffset="0" Rotation="0" Interpolated="false"/>
 			</RootAnimation>
 			<LayerAnimations>
 				<LayerAnimation LayerId="0" Visible="true"/>
@@ -54,7 +54,7 @@
 			</LayerAnimations>
 			<NullAnimations/>
 			<Triggers>
-				<Trigger EventId="0" AtFrame="8"/>
+				<Trigger EventId="0" AtFrame="10"/>
 			</Triggers>
 		</Animation>
 		<Animation Name="Body" FrameNum="10" Loop="true">

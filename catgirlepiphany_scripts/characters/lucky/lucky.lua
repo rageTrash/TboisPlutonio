@@ -7,6 +7,7 @@ Mod.Character.LUCKY = {
     --end,
 }
 Mod.Character.LUCKY.NullItem = Isaac.GetNullItemIdByName("Luckys Revive")
+local BLOODBODY_COSTUME = Isaac.GetCostumeIdByPath("gfx/characters/character_luckys_bloodBody.anm2")
 
 local game = Mod.Game
 local config = Isaac.GetItemConfig():GetCollectible(Mod.Character.LUCKY.NullItem)
@@ -16,7 +17,7 @@ local LIVESCOLOR = KColor(1, 1, 1, 1)
 
 
 
-local LuckyNonoItems = {
+local LuckyNonoItems = { -- black listing all this items, trinkets and consumables because they are useless to Lucky
     [CollectibleType.COLLECTIBLE_1UP] = true,
     [CollectibleType.COLLECTIBLE_DEAD_CAT] = true,
     [CollectibleType.COLLECTIBLE_INNER_CHILD] = true,
@@ -177,19 +178,26 @@ Mod:AddCallback(ModCallbacks.MC_POST_MODS_LOADED, function()
     })
 end)
 
+Mod:AddCallback(ModCallbacks.MC_POST_PLAYER_INIT, function(_, player)
+    if player:GetPlayerType() ~= Mod.Character.LUCKY.Type then return end
+    player:AddNullCostume(BLOODBODY_COSTUME)
+end)
+
 
 Mod:AddPriorityCallback(CustomReviveLibThing.Callbacks.PLAYER_REVIVE_CHECK, -99999999, function(_, player, itemconfig) return player:GetPlayerType() == Mod.Character.LUCKY.Type end, config)
 Mod:AddCallback(CustomReviveLibThing.Callbacks.ON_PLAYER_REVIVE, function(_, player, itemconfig)
 
     local level = game:GetLevel()
+    --if level:GetStage() == 
     game:StartRoomTransition(level:GetPreviousRoomIndex(), 0, RoomTransitionAnim.FADE)
     player:SetFullHearts()
 end, config)
 
 
 local function renderLuckyLifes(playerHud)
-    local playerIdx = playerHud:GetIndex()
     local player = playerHud:GetPlayer()
+    if player == nil then return end
+    local playerIdx = playerHud:GetIndex()
 
     local renderScrolloffset = game:GetRoom():GetRenderSurfaceTopLeft()
     local bottomRight = renderScrolloffset * 2 + Vector(442,286)
